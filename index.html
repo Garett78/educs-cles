@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040b10">
+<title>Nawafale REZGUI · Éducs Clés Formations</title>
+<meta name="description" content="Carte de visite holographique de Nawafale REZGUI, moniteur-éducateur et formateur. Éducs Clés Formations.">
+<meta property="og:title" content="Nawafale REZGUI · Éducs Clés Formations">
+<meta property="og:description" content="Moniteur-éducateur et formateur. Découvrez ma carte de visite holographique.">
+<meta property="og:image" content="https://garett78.github.io/educs-cles/apercu.jpg">
+<meta property="og:url" content="https://garett78.github.io/educs-cles/">
+<meta property="og:type" content="website">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{
+  --bg:#040b10; --ink:#eef8fa; --muted:#9db7c0; --cyan:#62e6f2; --cyan-dim:#2a8f9a;
+  --gold:#e6bb63; --line:rgba(98,230,242,.22); --panel:rgba(10,30,40,.62);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(40,150,170,.28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(98,230,242,.10), transparent 70%),
+    var(--bg);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main{max-width:460px;margin:0 auto;padding:18px 18px 28px}
+
+/* En-tête */
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.brand img{width:46px;height:46px;border-radius:10px;background:#fff;object-fit:contain;padding:3px}
+.brand b{font-size:13px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.brand small{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+
+/* Scène hologramme */
+.stage{
+  position:relative;border-radius:22px;overflow:hidden;background:#000;
+  border:1px solid var(--line);
+  box-shadow:0 0 0 1px rgba(98,230,242,.06), 0 0 40px rgba(98,230,242,.18), 0 24px 60px rgba(0,0,0,.6);
+  aspect-ratio:768/1344; width:min(100%, calc(74vh * 0.5714)); margin:0 auto;
+}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage::before{ /* lignes de balayage */
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(to bottom, rgba(98,230,242,.05) 0 1px, transparent 1px 4px);
+  mix-blend-mode:screen;
+}
+.stage::after{ /* barre de scan qui descend */
+  content:"";position:absolute;left:0;right:0;height:18%;top:-20%;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom, transparent, rgba(98,230,242,.10), transparent);
+  animation:scan 4.5s linear infinite;
+}
+@keyframes scan{to{top:105%}}
+.corner{position:absolute;width:22px;height:22px;z-index:3;border:2px solid var(--cyan);opacity:.8;pointer-events:none}
+.c1{top:10px;left:10px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.c2{top:10px;right:10px;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.c3{bottom:10px;left:10px;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.c4{bottom:10px;right:10px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.tag{position:absolute;top:14px;left:0;right:0;text-align:center;z-index:3;font-size:10.5px;letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 8px rgba(98,230,242,.8);pointer-events:none}
+.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d5e;margin-right:7px;vertical-align:1px;box-shadow:0 0 8px #ff4d5e;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+.play{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+  font:700 16px system-ui,sans-serif;color:#03151b;background:var(--cyan);
+  border:0;border-radius:999px;padding:14px 22px;cursor:pointer;
+  box-shadow:0 0 0 6px rgba(98,230,242,.18), 0 0 30px rgba(98,230,242,.7);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(98,230,242,.06), 0 0 40px rgba(98,230,242,.9)}}
+.play svg{width:20px;height:20px}
+.mute{
+  position:absolute;right:14px;bottom:14px;z-index:4;display:none;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(4,20,26,.7);color:var(--cyan);cursor:pointer;
+}
+.mute svg{width:20px;height:20px}
+
+/* Identité */
+.who{text-align:center;padding:20px 4px 6px}
+.who .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+h1{margin:6px 0 4px;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h1 span{color:var(--gold)}
+.who p{margin:8px 0 0;color:var(--muted);font-size:15px}
+
+/* Boutons */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+  border-radius:14px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.main{grid-column:1/-1;background:linear-gradient(90deg,#f1c56d,#d9a548);color:#1a1406;border:0;font-size:16.5px;min-height:58px;box-shadow:0 8px 24px rgba(230,187,99,.25)}
+.btn:active{transform:scale(.98)}
+.status{text-align:center;color:var(--cyan);font-size:14px;min-height:22px}
+
+/* Domaines */
+.panel{margin-top:14px;padding:18px 18px 8px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.panel h2{margin:0 0 10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{position:relative;padding:8px 0 10px 22px;border-top:1px solid rgba(98,230,242,.10);color:#d8e9ee;font-size:15px}
+.panel li:first-child{border-top:0}
+.panel li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;letter-spacing:.04em}
+footer b{color:var(--gold);font-weight:600}
+@media (prefers-reduced-motion:reduce){.stage::after,.play,.tag i{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <img src="logo.png" alt="Logo Éducs Clés Formations">
+    <div><b>ÉDUCS CLÉS FORMATIONS</b><small>Carte holographique</small></div>
+  </header>
+
+  <section class="stage" aria-label="Présentation vidéo">
+    <video id="v" src="hologramme.mp4" poster="apercu.jpg" playsinline muted autoplay loop preload="auto"></video>
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <div class="tag"><i></i>TRANSMISSION</div>
+    <button class="play" id="play" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+      Touchez pour m'écouter
+    </button>
+    <button class="mute" id="mute" type="button" aria-label="Couper le son">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    </button>
+  </section>
+
+  <section class="who">
+    <div class="role">Moniteur-éducateur · Formateur</div>
+    <h1>Nawafale <span>REZGUI</span></h1>
+    <p>L'accompagnement éducatif au cœur de nos pratiques.<br>Formations pour les équipes de MAS, FAM et EEAP.</p>
+  </section>
+
+  <nav class="actions">
+    <a class="btn main" href="contact.vcf" download="Nawafale-REZGUI.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>
+      Enregistrer mon contact
+    </a>
+    <a class="btn" href="mailto:nawafale.rezgui@gmail.com?subject=Demande%20d'information%20-%20%C3%89ducs%20Cl%C3%A9s%20Formations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      E-mail
+    </a>
+    <a class="btn" href="https://www.linkedin.com/in/nawafale-rezgui-54a3361ba" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+      LinkedIn
+    </a>
+    <button class="btn" id="share" type="button" style="grid-column:1/-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      Partager ma carte
+    </button>
+  </nav>
+  <div class="status" id="status" role="status"></div>
+
+  <section class="panel">
+    <h2>Mes domaines de formation</h2>
+    <ul>
+      <li>Accompagnement éducatif et polyhandicap</li>
+      <li>Observation et analyse des pratiques</li>
+      <li>Communication et autodétermination</li>
+      <li>Développement des compétences et apprentissages</li>
+    </ul>
+  </section>
+
+  <footer><b>Éducs Clés Formations</b> · Observer, comprendre, accompagner.</footer>
+</main>
+<script>
+const URL_CARTE = "https://garett78.github.io/educs-cles/";
+const v = document.getElementById('v');
+const play = document.getElementById('play');
+const mute = document.getElementById('mute');
+const status = document.getElementById('status');
+
+// Lecture silencieuse en boucle dès l'ouverture ; le son démarre au toucher.
+play.addEventListener('click', async () => {
+  v.loop = false; v.currentTime = 0; v.muted = false;
+  try { await v.play(); play.style.display = 'none'; mute.style.display = 'block'; }
+  catch (e) { v.muted = true; v.play(); }
+});
+mute.addEventListener('click', () => {
+  v.muted = true; v.loop = true; mute.style.display = 'none';
+  play.style.display = 'flex'; v.play();
+});
+v.addEventListener('ended', () => {
+  // Après le message : retour à la boucle silencieuse.
+  v.muted = true; v.loop = true; v.play();
+  mute.style.display = 'none'; play.style.display = 'flex';
+  play.lastChild.textContent = " Réécouter mon message";
+});
+
+document.getElementById('share').addEventListener('click', async () => {
+  const lien = URL_CARTE.startsWith('http') ? URL_CARTE : location.href;
+  try {
+    if (navigator.share) { await navigator.share({ title: document.title, text: "Ma carte de visite holographique", url: lien }); }
+    else { await navigator.clipboard.writeText(lien); status.textContent = 'Lien copié.'; }
+  } catch (e) { if (e.name !== 'AbortError') status.textContent = lien; }
+});
+</script>
+</body>
+</html>
