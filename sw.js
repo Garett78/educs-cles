@@ -1,5 +1,5 @@
 // Garde la carte disponible hors ligne (vidéo comprise).
-const CACHE = 'carte-202612202042';
+const CACHE = 'carte-202612202049';
 const FICHIERS = ['./', 'index.html', 'hologramme.mp4', 'apercu.jpg', 'logo.png', 'icone.png', 'icone-512.png',
   'contact.vcf', 'qr-carte.png', 'qr-contact.png', 'manifest.webmanifest'];
 

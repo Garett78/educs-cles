@@ -159,7 +159,7 @@ footer b{color:var(--gold);font-weight:600}
   </section>
 
   <nav class="actions">
-    <a class="btn main" href="contact.vcf" download="Nawafale-REZGUI.vcf">
+    <a class="btn main" id="savecontact" href="contact.vcf" download="Nawafale-REZGUI.vcf">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>
       Enregistrer mon contact
     </a>
@@ -236,6 +236,11 @@ document.getElementById('share').addEventListener('click', async () => {
     if (navigator.share) { await navigator.share({ title: document.title, text: "Ma carte de visite holographique", url: lien }); }
     else { await navigator.clipboard.writeText(lien); status.textContent = 'Lien copié.'; }
   } catch (e) { if (e.name !== 'AbortError') status.textContent = lien; }
+});
+
+// Aide après téléchargement de la fiche contact
+document.getElementById('savecontact').addEventListener('click', () => {
+  status.textContent = "Fiche téléchargée : ouvrez-la (notification ou Téléchargements) puis « Ajouter aux contacts ».";
 });
 
 // Écran QR code
