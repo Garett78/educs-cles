@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://garett78.github.io/educs-cles/apercu.jpg">
 <meta property="og:url" content="https://garett78.github.io/educs-cles/">
 <meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
 <style>
@@ -112,6 +113,22 @@ h1 span{color:var(--gold)}
 
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;letter-spacing:.04em}
 footer b{color:var(--gold);font-weight:600}
+
+/* Écran QR code */
+.btn.qr{grid-column:1/-1;border-color:rgba(98,230,242,.55);color:var(--cyan);box-shadow:0 0 18px rgba(98,230,242,.15)}
+.qrview{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:24px;background:radial-gradient(ellipse at 50% 30%,#0d3440,#02080c 70%)}
+.qrview.on{display:flex}
+.qrview .tabs{display:flex;gap:6px;background:rgba(98,230,242,.08);border:1px solid var(--line);border-radius:999px;padding:4px}
+.qrview .tabs button{border:0;border-radius:999px;padding:10px 18px;font:600 15px system-ui,sans-serif;background:transparent;color:var(--muted);cursor:pointer}
+.qrview .tabs button.sel{background:var(--cyan);color:#03151b}
+.qrbox{background:#fff;border-radius:22px;padding:16px;width:min(84vw,380px);box-shadow:0 0 0 6px rgba(98,230,242,.25),0 0 60px rgba(98,230,242,.45)}
+.qrbox img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qrview h3{margin:0;font-size:22px;text-align:center}
+.qrview h3 span{color:var(--gold)}
+.qrview p{margin:0;color:var(--muted);text-align:center;font-size:15px;max-width:340px}
+.qrview .close{margin-top:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 26px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.install{display:none}
 @media (prefers-reduced-motion:reduce){.stage::after,.play,.tag i{animation:none}}
 </style>
 </head>
@@ -158,6 +175,14 @@ footer b{color:var(--gold);font-weight:600}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
       Partager ma carte
     </button>
+    <button class="btn qr" id="showqr" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+      Montrer mon QR code
+    </button>
+    <button class="btn install" id="install" type="button" style="grid-column:1/-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Installer l'application
+    </button>
   </nav>
   <div class="status" id="status" role="status"></div>
 
@@ -173,6 +198,14 @@ footer b{color:var(--gold);font-weight:600}
 
   <footer><b>Éducs Clés Formations</b> · Observer, comprendre, accompagner.</footer>
 </main>
+
+<div class="qrview" id="qrview" role="dialog" aria-label="Mon QR code">
+  <div class="tabs"><button type="button" class="sel" data-q="carte">Ma carte</button><button type="button" data-q="contact">Mon contact</button></div>
+  <div class="qrbox"><img id="qrimg" src="qr-carte.png" alt="QR code"></div>
+  <h3>Nawafale <span>REZGUI</span></h3>
+  <p id="qrtxt">Scannez pour ouvrir ma carte holographique.</p>
+  <button class="close" id="closeqr" type="button">Fermer</button>
+</div>
 <script>
 const URL_CARTE = "https://garett78.github.io/educs-cles/";
 const v = document.getElementById('v');
@@ -204,6 +237,30 @@ document.getElementById('share').addEventListener('click', async () => {
     else { await navigator.clipboard.writeText(lien); status.textContent = 'Lien copié.'; }
   } catch (e) { if (e.name !== 'AbortError') status.textContent = lien; }
 });
+
+// Écran QR code
+const qrview = document.getElementById('qrview'), qrimg = document.getElementById('qrimg'), qrtxt = document.getElementById('qrtxt');
+const TEXTES = { carte: "Scannez pour ouvrir ma carte holographique.", contact: "Scannez pour enregistrer mes coordonnées, même sans internet." };
+let lock = null;
+async function ouvrirQR() {
+  qrview.classList.add('on'); v.pause();
+  try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+function fermerQR() { qrview.classList.remove('on'); if (lock) { lock.release(); lock = null; } v.play(); }
+document.getElementById('showqr').addEventListener('click', ouvrirQR);
+document.getElementById('closeqr').addEventListener('click', fermerQR);
+qrview.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  qrview.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('sel', x === b));
+  qrimg.src = 'qr-' + b.dataset.q + '.png'; qrtxt.textContent = TEXTES[b.dataset.q];
+}));
+if (new URLSearchParams(location.search).has('qr')) ouvrirQR();
+
+// Application installable
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+let invite = null;
+const btnInstall = document.getElementById('install');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; btnInstall.style.display = 'flex'; });
+btnInstall.addEventListener('click', async () => { if (!invite) return; invite.prompt(); await invite.userChoice; invite = null; btnInstall.style.display = 'none'; });
 </script>
 </body>
 </html>
